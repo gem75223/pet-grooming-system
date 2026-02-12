@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Fredoka', sans-serif;
+    @apply text-gray-700 antialiased;
+    /* Wukong Pear Brand Blue */
+    background-color: #1D8AE7;
+    /* Subtle pattern overlay */
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.15) 2px, transparent 2px),
+      radial-gradient(rgba(255, 255, 255, 0.15) 2px, transparent 2px);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+
+  /* Wukong Card - White with Brand Blue visuals */
+  .glass-card {
+    @apply bg-white border-4 border-yellow-200 rounded-[2rem] transition-all duration-300 hover:-translate-y-1 relative overflow-hidden;
+    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 0.15);
+  }
+
+  .glass-card:hover {
+    box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 0.2);
+    @apply border-yellow-300;
+  }
+
+  /* Brand Primary Button - Avocado Green/Yellow */
+  .btn-primary {
+    @apply bg-[#CDDC39] text-[#1D8AE7] font-black text-lg py-3 px-8 rounded-full hover:scale-110 active:scale-95 transition-all duration-300 border-4 border-white;
+    box-shadow: 0px 4px 0px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-primary:hover {
+    @apply bg-[#DCE775] rotate-2;
+  }
+
+  /* Brand Secondary Button - White */
+  .btn-secondary {
+    @apply bg-white text-[#1D8AE7] font-black text-lg py-3 px-8 rounded-full border-4 border-[#CDDC39] hover:scale-105 transition-all duration-300;
+    box-shadow: 0px 4px 0px rgba(0, 0, 0, 0.05);
+  }
+
+  .btn-secondary:hover {
+    @apply bg-blue-50 -rotate-2;
+  }
+
+  /* Brand Input */
+  .input-field {
+    @apply bg-blue-50 border-2 border-blue-200 text-gray-700 text-lg rounded-2xl focus:ring-4 focus:ring-[#CDDC39] focus:border-[#CDDC39] focus:outline-none block w-full p-4 transition-all placeholder-gray-400 font-medium;
+  }
+
+  /* Badge */
+  .badge {
+    @apply px-3 py-1 rounded-full text-xs font-black shadow-sm;
+  }
+}

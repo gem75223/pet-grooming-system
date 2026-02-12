@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: pet-grooming-backend
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:h2:mem:petgrooming;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    networks:
+      - pet-grooming-network
+
+  frontend:
+    build: ./frontend
+    container_name: pet-grooming-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - pet-grooming-network
+
+networks:
+  pet-grooming-network:
+    driver: bridge
